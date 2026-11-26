@@ -93,7 +93,29 @@ def get_topper():
 
 def get_subject_stats(subject_id): 
     if subject_id < 0 or subject_id > len(subjects): 
-        
+        return None 
+    else: 
+        subject = subjects[subject_id]
+        data = {
+            "high": 0 , 
+            "low": 0 , 
+            "avg": 0 , 
+            "passed": 0 , 
+            "failed": 0
+        }
+        marks = [student["marks"][subject] for student in students]
+        highest_marks = max(marks)
+        lowest_marks = min(marks)
+        total_students = len(marks)
+        avg_marks = sum(marks)/total_students
+        failed = len([1 for student in students if student["marks"][subject] < 35])
+        passed = total_students - failed
+        data["high"] = highest_marks
+        data["low"] = lowest_marks
+        data["avg"] = avg_marks
+        data["passed"] = passed
+        data["failed"] = failed 
+        return data 
 menu = """
 ====================================
        STUDENT MANAGEMENT SYSTEM
@@ -258,5 +280,13 @@ while True:
                 print(f"{i+1}. {subjects[i]}")
             sub_choice = int(input("Enter your choice: "))
             data = get_subject_stats(sub_choice-1)
+            if data is None: 
+                print("Subject not found")
+            else: 
+                print(f"Highest marks: {data["high"]}")
+                print(f"Lowest marks: {data["low"]}")
+                print(f"Average marks: {data["avg"]:.2f}")
+                print(f"Passed count: {data["passed"]}")
+                print(f"Failed count: {data["failed"]}")
 
                     
