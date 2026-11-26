@@ -81,7 +81,19 @@ def get_grade(average_marks: float) -> str:
         return "D"
     else: 
         return "F"
-    
+
+def get_topper(): 
+    averages = []
+    for student in students: 
+        avg = sum(student["marks"].values())/ len(subjects)
+        averages.append(avg)
+    max_avg = max(averages)
+    index = averages.index(max_avg)
+    return students[index],averages[index]
+
+def get_subject_stats(subject_id): 
+    if subject_id < 0 or subject_id > len(subjects): 
+        
 menu = """
 ====================================
        STUDENT MANAGEMENT SYSTEM
@@ -230,5 +242,21 @@ while True:
             print(f"Overall class average: {overall_average:.2f}")
             print(f"Hightest average: {highest_average:.2f}")
             print(f"Lowest average: {lowest_average:.2f}")
+        case 9: 
+           if len(students) == 0: 
+               print("No records found")
+           else: 
+               student,avg_marks = get_topper()
+               print("Topper:")
+               print(f"ID: {student["id"]}")
+               print(f"Name: {student["name"]}")
+               print(f"Average Marks: {avg_marks:.2f}")
+        case 10: 
+            print("Subject Statistics:")
+            print("Subjects:")
+            for i in range(len(subjects)): 
+                print(f"{i+1}. {subjects[i]}")
+            sub_choice = int(input("Enter your choice: "))
+            data = get_subject_stats(sub_choice-1)
 
                     
