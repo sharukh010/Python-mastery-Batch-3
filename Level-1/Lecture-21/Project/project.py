@@ -3,19 +3,34 @@ students = [
         "id": 1,
         "name": "Alex",
         "age": 13,
-        "marks": None 
+        "marks": {
+            "Math": 78,
+            "Science": 85,
+            "Computer Science": 55,
+            "History": 89
+        }
     },
     {
         "id": 2, 
         "name": "Bob",
         "age": 14,
-        "marks": None 
+        "marks":  {
+            "Math": 78,
+            "Science": 30,
+            "Computer Science": 55,
+            "History": 89
+        }
     },
     {
         "id": 3, 
         "name": "Charlie",
         "age": 15,
-        "marks": None 
+        "marks":  {
+            "Math": 78,
+            "Science": 85,
+            "Computer Science": 55,
+            "History": 89
+        }
     }
 ] # no student in the dictionary 
 next_id = 4
@@ -47,6 +62,26 @@ def search_student(student_id: int | None = None,name: str | None = None):
                 return student 
     return None 
 
+def isFailed(marks: list)-> bool: 
+    for mark in marks: 
+        if mark < 35: 
+            return True
+    return False # student scored above 35 in all exams
+
+def get_grade(average_marks: float) -> str: 
+    if average_marks >= 90 and average_marks <= 100: 
+        return "A+" 
+    elif average_marks >= 80 : 
+        return "A"
+    elif average_marks >= 70 : 
+        return "B"
+    elif average_marks >= 60: 
+        return "C"
+    elif average_marks >= 50: 
+        return "D"
+    else: 
+        return "F"
+    
 menu = """
 ====================================
        STUDENT MANAGEMENT SYSTEM
@@ -154,5 +189,46 @@ while True:
                 student["marks"] = marks.copy() 
                 print("Completed marks assignment")
 
+        case 7: 
+            print("Student Grade: ")
+            student_id = int(input("Student ID: "))
+            student = search_student(student_id=student_id)
+            if student is None: 
+                print("Student not found")
+            else: 
+                marks = list(student["marks"].values())
+                total = sum(marks)
+                num_of_subjects = len(subjects)
+                average_marks = total/ num_of_subjects 
+                if isFailed(marks): 
+                    print("Failed")
+                else: 
+                    print(f"Total: {total}")
+                    print(f"Average marks: {average_marks}")
+                    print(f"Grade: {get_grade(average_marks)}")
+        case 8: 
+            print("Class Performance: ")
+            total_students = len(students)
+            passed = len([1 for student in students if isFailed(student["marks"].values()) != True])
+            failed = len([1 for student in students if isFailed(student["marks"].values())])
+            """
+            passed = [] 
+            for student in students: 
+                if isFailed(student["marks"].values()) != True: 
+                     passed.append(1)          
+           """
+            averages = [] 
+            for student in students: 
+                avg = sum(student["marks"].values())/len(subjects)
+                averages.append(avg)
+            overall_average = sum(averages)/total_students
+            lowest_average = min(averages)
+            highest_average = max(averages)
+            print(f"Total Registered Students: {total_students}")
+            print(f"Number of passed Students: {passed}")
+            print(f"Number of failed Students: {failed}")
+            print(f"Overall class average: {overall_average:.2f}")
+            print(f"Hightest average: {highest_average:.2f}")
+            print(f"Lowest average: {lowest_average:.2f}")
 
                     
