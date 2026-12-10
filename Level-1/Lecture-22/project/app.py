@@ -1,5 +1,15 @@
 import utilites
+import tools 
 
+
+"""
+storage-> our list for books, members present 
+tools -> we define functions 
+utilites -> anything that is related to application 
+ex: app name, menu etc,
+app -> main app logic
+
+"""
 print(utilites.APP_NAME)
 while True: 
     print(utilites.MENU)
@@ -7,6 +17,21 @@ while True:
     match choice: 
         case 1: 
             print("Adding New book: ")
+            name = input("Name: ")
+            author = input("Author: ")
+            pages = int(input("Pages: "))
+            book = {
+                "id": None, 
+                "name": name,
+                "author": author,
+                "pages": pages,
+                "issued_date": None, 
+                "return_by_date": None, 
+                "borrow_count": 0 , 
+                "borrowed_by": None, 
+            }
+            tools.add_book(book)
+            print("Book added succesfully")
         case 2: 
             print("All Books: ")
         case 3: 
