@@ -6,7 +6,7 @@ books = [
         "pages": 300,
         "issued_date": "10-12-2026",
         "return_by_date": "24-12-2026",
-        "borrow_count": 4 
+        "borrow_count": 4, 
         "borrowed_by": 1 
     },
     {
@@ -16,7 +16,7 @@ books = [
         "pages": 350,
         "issued_date": "11-12-2026",
         "return_by_date": "25-12-2026",
-        "borrow_count": 10 
+        "borrow_count": 10,
         "borrowed_by": 2 
     }
 ]

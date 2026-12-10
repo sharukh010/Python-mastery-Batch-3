@@ -8,7 +8,7 @@ tools -> we define functions
 utilites -> anything that is related to application 
 ex: app name, menu etc,
 app -> main app logic
-
+to run your app just run app.py file 
 """
 print(utilites.APP_NAME)
 while True: 
@@ -34,12 +34,19 @@ while True:
             print("Book added succesfully")
         case 2: 
             print("All Books: ")
+            tools.print_books()
         case 3: 
             print("Search Book: ")
         case 4: 
             print("Update Book: ")
         case 5: 
             print("Delete Book: ")
+            book_id = int(input("Book ID: "))
+            deleted = tools.delete_book(book_id)
+            if deleted: 
+                print("Succesfully deleted the book...")
+            else: 
+                print("Unable to delete the book...")
         case 6: 
             print("Member Registration: ")
         case 7: 
