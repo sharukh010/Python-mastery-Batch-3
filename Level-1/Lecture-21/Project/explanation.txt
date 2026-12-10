@@ -1,0 +1,42 @@
+students = [
+    {
+        "id": 1,
+        "name": "Alex",
+        "age": 13,
+        "marks": {
+            "Math": 78,
+            "Science": 85,
+            "Computer Science": 55,
+            "History": 89
+        }
+    },
+    {
+        "id": 2, 
+        "name": "Bob",
+        "age": 14,
+        "marks":  {
+            "Math": 78,
+            "Science": 30,
+            "Computer Science": 55,
+            "History": 89
+        }
+    },
+    {
+        "id": 3, 
+        "name": "Charlie",
+        "age": 15,
+        "marks":  {
+            "Math": 78,
+            "Science": 85,
+            "Computer Science": 55,
+            "History": 89
+        }
+    }
+] 
+
+
+students = [s1,s2,s3,s4]
+averages = [45,66,77,88]
+
+max_average = 88 
+index = 3 

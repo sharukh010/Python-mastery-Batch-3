@@ -84,6 +84,7 @@ def get_grade(average_marks: float) -> str:
 
 def get_topper(): 
     averages = []
+    # is to calcualte average of all the students 
     for student in students: 
         avg = sum(student["marks"].values())/ len(subjects)
         averages.append(avg)
@@ -116,6 +117,41 @@ def get_subject_stats(subject_id):
         data["passed"] = passed
         data["failed"] = failed 
         return data 
+
+def get_student_report(id: int)-> str: 
+    student = search_student(id)
+    if student is None: 
+        return "Student Not found"
+    total_marks = 0 
+    for subject in student["marks"]: 
+        total_marks += student["marks"][subject]
+    average_marks = total_marks/ len(student["marks"])
+    grade = get_grade(average_marks)
+    marks = [student["marks"][subject] for subject in student["marks"]]
+    failed = isFailed(marks)
+    if failed: 
+        grade = "F"
+
+    result = f"You have {"Failed" if failed else "Passed"} the exam.."
+    report = f"""============================
+Report: 
+Student Information: 
+ID: {student["id"]}
+Name: {student["name"]}
+Age: {student["age"]}
+===============================
+Subject Marks: 
+Mathematics: {student["marks"]["Math"]} 
+Science: {student["marks"]["Science"]}
+Computer Science: {student["marks"]["Computer Science"]}
+History: {student["marks"]["History"]}
+===============================
+Total Marks: {total_marks}
+Average Marks: {average_marks}
+Grade: {grade}
+Status: {result}
+"""
+    return report 
 menu = """
 ====================================
        STUDENT MANAGEMENT SYSTEM
@@ -289,4 +325,11 @@ while True:
                 print(f"Passed count: {data["passed"]}")
                 print(f"Failed count: {data["failed"]}")
 
-                    
+        case 11: 
+            print("Student Report: ")
+            student_id = int(input("Student ID: "))
+            report = get_student_report(student_id)
+            print(report)
+        case 12: 
+            print("Exiting..")
+            break 
