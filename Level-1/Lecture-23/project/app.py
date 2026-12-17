@@ -96,6 +96,18 @@ while True:
                 print("Unable to delete the book...")
         case 6: 
             print("Member Registration: ")
+            name = input("Name: ")
+            age = int(input("Age: "))
+            date = input("Date (DD-MM-YYYY): ")
+            member = {
+                "id":None,
+                "name":name,
+                "age":age,
+                "member_since":date,
+                "borrow_count":0,
+            }
+            tools.add_member(member)
+            print("Member added succesfully...")
         case 7: 
             print("All Members: ")
         case 8: 

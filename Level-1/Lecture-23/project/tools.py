@@ -6,6 +6,12 @@ def add_book(book: dict[str])->None:
     next_book_id += 1 
     books.append(book)
 
+def add_member(member: dict[str])->None: 
+    global next_member_id
+    member["id"] = next_member_id
+    next_member_id += 1 
+    members.append(member)
+    
 def print_books(): 
     for book in books: 
         for data in book: 
