@@ -36,6 +36,27 @@ while True:
             tools.print_books()
         case 3: 
             print("Search Book: ")
+            print("1.Book ID\n2.Title\n3.Author")
+            sub_choice = int(input("Choose one option: "))
+            match sub_choice:
+                case 1: 
+                    book_id = int(input("Book ID: "))
+                    index = tools.get_book_index(book_id)
+                    if index is None: 
+                        print("Book not found...")
+                    else: 
+                        book = tools.get_book(index)
+                        tools.print_book(book)
+                case 2: 
+                    title = input("Title: ")
+                    books = tools.search_books(title)
+                    for book in books: 
+                        tools.print_book(book)
+                case 3: 
+                    author = input("Author: ")
+                    books = tools.search_books(author=author)
+                    for book in books: 
+                        tools.print_book(book)
         case 4: 
             print("Update Book: ")
             book_id = int(input("Book ID: "))
