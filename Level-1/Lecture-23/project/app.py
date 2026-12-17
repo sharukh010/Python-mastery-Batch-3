@@ -95,6 +95,7 @@ while True:
             else: 
                 print("Unable to delete the book...")
         case 6: 
+            # members = []
             print("Member Registration: ")
             name = input("Name: ")
             age = int(input("Age: "))
@@ -106,10 +107,12 @@ while True:
                 "member_since":date,
                 "borrow_count":0,
             }
+            # members.append(member)
             tools.add_member(member)
             print("Member added succesfully...")
         case 7: 
             print("All Members: ")
+            tools.print_members()
         case 8: 
             print("Issue Book: ")
         case 9: 

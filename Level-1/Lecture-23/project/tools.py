@@ -11,11 +11,17 @@ def add_member(member: dict[str])->None:
     member["id"] = next_member_id
     next_member_id += 1 
     members.append(member)
-    
+
 def print_books(): 
     for book in books: 
         for data in book: 
             print(f"{data.replace("_"," ").title()}: {book[data]}")
+        print("="*20)
+
+def print_members(): 
+    for member in members: 
+        for data in member: 
+            print(f"{data.replace("_"," ").title()}: {member[data]}")
         print("="*20)
 
 def print_book(book: dict):
