@@ -19,6 +19,10 @@ def get_book_index(id: int)-> int | None:
             return i 
     return None  
 
+def get_book(index)->dict | None:
+    if index < 0 or index >= len(books): 
+        return None 
+    return books[index]
 
 def delete_book(id: int)-> bool: 
     index = get_book_index(id)

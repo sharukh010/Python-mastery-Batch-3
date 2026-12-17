@@ -1,7 +1,6 @@
 import utilites
 import tools 
 
-
 """
 storage-> our list for books, members present 
 tools -> we define functions 
@@ -39,6 +38,33 @@ while True:
             print("Search Book: ")
         case 4: 
             print("Update Book: ")
+            book_id = int(input("Book ID: "))
+            index = tools.get_book_index(book_id)
+            if index is None: 
+                print("Book not found..")
+            else: 
+                book = tools.get_book(index)
+                print("1.Name\n2.Author\n3.Pages")
+                sub_choice = int(input("Choose one to update: "))
+                match sub_choice: 
+                    case 1: 
+                        name = input("Name: ")
+                        book["name"] = name 
+                        print("Name updated...")
+                    case 2: 
+                        author = input("Author: ")
+                        book["author"] = author 
+                        print("Author updated...")
+                    case 3: 
+                        pages = int(input("Pages: "))
+                        if pages <=0:
+                            print("Invalid pages count..")
+                        else: 
+                            book["pages"] = pages 
+                            print("Pages count update...")
+                    case _ : 
+                        print("Invalid choice..")
+
         case 5: 
             print("Delete Book: ")
             book_id = int(input("Book ID: "))
